@@ -1,170 +1,492 @@
 # wellness_challenges_leaderboard
-A modern health-tech wellness platform built with React 19, Vite, Tailwind CSS, Recharts, Framer Motion, and Lucide React.
+# 🌿 Wellness Challenges & Leaderboard Experience
 
-Designed with an emerald green and teal aesthetic, fluid typography, animated circular progress rings, 7-day trend charts, challenge habit tracking, transparent scoring, rule-based heuristic anti-cheat anomaly detection, and interactive visitor profile creation.
+### Build Healthy Habits. Track Your Progress. Challenge Yourself.
 
-Clean State (No Preloaded Sample Data): The application starts in a clean state with zero preloaded activity logs. You can create your own participant profile, join challenges, log custom activities, and test calculations and anomaly rules directly.
-👤 New Feature: Participant Profile Creation
+A modern, interactive, and personalized health-tech wellness platform designed to encourage healthier lifestyles through daily activity tracking, community challenges, gamification, and transparent performance analytics.
 
-Visitors can now create, personalize, and customize their own wellness profile:
+Built using **React 19, Vite, Tailwind CSS, Recharts, Framer Motion, and Lucide React**, the application combines a clean emerald-green and teal interface with smooth animations, dynamic dashboards, personalized fitness goals, and a rule-based anomaly detection engine.
 
-Participant Name: Enter your name to appear dynamically across the dashboard greeting and community leaderboard.
-City / Region: Set your location (e.g. Austin, TX, London, UK).
-Personal Bio & Mantra: Set your fitness goal or personal wellness motivation.
-Badge Theme Selector: Choose between vibrant avatar gradients (Emerald, Teal, Indigo, Rose, Amber) with auto-generated initials.
-Customizable Daily Targets:
-Daily Steps Target (default: 10,000)
-Active Cardio Target (default: 45 minutes)
-Hydration Target (default: 8 glasses)
-Sleep Rest Target (default: 8.0 hours)
-Real-Time Integration: Your customized targets immediately calibrate the dashboard circular progress rings, KPI baseline markers, and leaderboard entry.
-🚀 Quick Start
+The platform starts with a completely clean state, allowing every visitor to create their own participant profile, customize wellness targets, join challenges, record activities, and compete on the community leaderboard.
 
-1. Install Dependencies
+---
 
-npm install --legacy-peer-deps
-2. Start Development Server
+## ✨ Key Features
 
-npm run dev
-Navigate to the local URL displayed in the terminal (typically http://localhost:5173).
+### 👤 1. Personalized Participant Profiles
 
-3. Build for Production
+Create and customize your own wellness identity directly from the application.
 
-npm run build
-🛠 Technology Stack
+- **Participant Name:** Display your name dynamically throughout the dashboard and leaderboard.
+- **City / Region:** Add your location and personalize your participant profile.
+- **Personal Bio & Mantra:** Describe your fitness goals, wellness motivation, or personal mantra.
+- **Avatar Themes:** Choose from five vibrant gradient themes:
+  - Emerald
+  - Teal
+  - Indigo
+  - Rose
+  - Amber
+- **Automatic Initials:** Generate personalized avatar initials from your name.
+- **Custom Daily Targets:** Configure your own wellness goals.
 
-Frontend Framework: React 19 (react, react-dom)
-Build Tooling: Vite
-Styling: Tailwind CSS (Tailwind v3 with @tailwind base; components; utilities;)
-Charts: Recharts (ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, ReferenceLine)
-Animations: Framer Motion
-Icons: Lucide React
-Persistence: localStorage API with in-memory fallback
-Dataset: src/data/challenges.json (10 curated wellness challenges)
-📁 Project Architecture
+Default daily targets:
 
+| Wellness Metric | Default Target |
+|---|---:|
+| Daily Steps | 10,000 steps |
+| Active Cardio | 45 minutes |
+| Hydration | 8 glasses |
+| Sleep Rest | 8 hours |
+
+All customized targets immediately update the dashboard progress rings, KPI indicators, and participant statistics.
+
+### 📊 2. Interactive Wellness Dashboard
+
+A personalized dashboard that provides a complete overview of daily wellness performance.
+
+- Four animated circular progress rings.
+- Daily steps, active cardio, hydration, and sleep tracking.
+- Dynamic KPI statistics.
+- Weekly activity trend visualization.
+- Seven-day performance charts.
+- Active challenge progress previews.
+- Personalized dashboard greeting.
+- Quick access to profile customization and activity logging.
+
+### 🎯 3. Wellness Challenges
+
+Explore and participate in a curated collection of 10 wellness challenges.
+
+Features include:
+
+- Searchable challenge catalogue.
+- Category-based filtering.
+- Difficulty-level filtering.
+- Challenge enrollment.
+- Active and completed challenge tracking.
+- Visual progress indicators.
+- Challenge completion rewards.
+
+Challenges encourage consistency and make everyday wellness activities more engaging.
+
+### 💪 4. Activity Tracking & Progress Management
+
+Record and manage your daily wellness activities.
+
+Supported activity metrics:
+
+- Daily steps.
+- Active cardio duration.
+- Water intake.
+- Sleep duration.
+
+Additional capabilities:
+
+- Add custom activity records.
+- View activity history.
+- Edit existing activity entries.
+- Delete activity records.
+- Input validation and data limits.
+- Real-time anomaly warnings.
+- Seven-day activity statistics.
+
+### 🏆 5. Community Leaderboard
+
+A competitive leaderboard that ranks participants based on a deterministic scoring system.
+
+Features include:
+
+- Top-three participant podium.
+- Dynamic participant rankings.
+- Personalized leaderboard entries.
+- Search and filtering.
+- Multi-column sorting.
+- Challenge completion statistics.
+- Total active minutes.
+- Seven-day steps comparison.
+- Participant anomaly audit modal.
+
+**Demo Mode:** Seed 20 demo competitors to test leaderboard rankings, podiums, sorting, and participant comparisons.
+
+### 🛡️ 6. Rule-Based Anti-Cheat Anomaly Detection
+
+The application includes a heuristic-based anomaly detection engine designed to identify statistically unusual or potentially implausible activity records.
+
+The detection engine evaluates activity records using predefined thresholds and logical consistency checks.
+
+| Detection Rule | Threshold | Flag Status |
+|---|---|---|
+| Extreme Step Ceiling | More than 55,000 steps/day | Requires Review (High) |
+| High Step Ceiling | More than 45,000 steps/day | Unusual Activity (Medium) |
+| Extreme Active Duration | More than 800 minutes/day | Requires Review (High) |
+| Impossible Step Cadence | More than 12,000 steps in 45 minutes or less, exceeding 300 steps/minute | Requires Review (High) |
+| Time Conflict | Active hours + sleep hours exceed 24 hours | Unusual Activity (Medium) |
+| Overnight Spike | More than 40,000 additional steps compared with the previous day | Unusual Activity (Low) |
+
+The anomaly detection engine provides:
+
+- Rule-based activity validation.
+- Statistical threshold checks.
+- Detection of unusual daily activity spikes.
+- Time-budget consistency checks.
+- Real-time activity warnings.
+- Participant-level anomaly auditing.
+
+**Note:** These are heuristic indicators, not proof of fraudulent activity or medical assessments. Flagged records require human review.
+
+---
+
+## 🧮 Transparent Scoring System
+
+The platform uses a deterministic scoring algorithm to calculate participant rankings.
+
+### Overall Score Formula
+
+**Total Score = Daily Activity Points + Challenge Completion Bonus + Streak Bonus**
+
+Mathematically:
+
+Total Score = Σ DailyScore(d) + (Completed Challenges × 250) + (Streak Days × 25)
+
+### Daily Activity Scoring
+
+| Activity | Scoring Rule | Maximum Daily Points |
+|---|---|---:|
+| Steps | 1 point per 100 steps | 300 |
+| Active Cardio | 2 points per minute | 240 |
+| Hydration | 10 points per glass up to 8 glasses, plus 5 bonus points per additional glass up to 10 | 90 |
+| Sleep Rest | 10 points per hour | 90 |
+
+### Bonus Points
+
+| Achievement | Bonus Points |
+|---|---:|
+| Completed Challenge | +250 |
+| Each Active Streak Day | +25 |
+
+### Scoring Rules
+
+- Activity points are calculated independently for each unique calendar day.
+- Duplicate entries for the same day cannot independently generate additional daily scoring opportunities.
+- Daily metric points have predefined maximum caps.
+- Challenge completion rewards are added to the total score.
+- Streak bonuses reward consistent participation.
+- The scoring calculation is deterministic and reproducible.
+
+### Deterministic Leaderboard Tie-Breakers
+
+When two participants have the same total score, rankings are determined using the following order:
+
+1. Completed Challenges — Descending.
+2. Total Active Minutes — Descending.
+3. Total Seven-Day Steps — Descending.
+4. Participant Name — Alphabetical Ascending.
+
+---
+
+## 🧪 Self-Testing Guide
+
+The application starts with zero preloaded activity logs and zero preloaded participants.
+
+You can test the complete experience yourself.
+
+### Step 1: Create Your Profile
+
+- Open the application.
+- Click the profile badge in the top navigation.
+- Alternatively, select **Edit Profile & Goals** from the dashboard.
+- Enter your name, city, personal bio, and wellness targets.
+- Choose your preferred avatar gradient.
+
+### Step 2: Join Wellness Challenges
+
+- Navigate to the Challenges page.
+- Explore the available challenges.
+- Search or filter by category and difficulty.
+- Click Join Challenge to enroll.
+
+### Step 3: Log Your Activities
+
+- Navigate to My Progress.
+- Open the activity logging form.
+- Enter your daily steps, cardio minutes, hydration, and sleep duration.
+- Save your activity record.
+
+### Step 4: Verify Dashboard Updates
+
+Observe how the following components update automatically:
+
+- Four circular progress rings.
+- Daily KPI statistics.
+- Seven-day activity trend chart.
+- Challenge progress bars.
+- Participant leaderboard entry.
+
+### Step 5: Test Anomaly Detection
+
+Try entering an unusually high activity value, such as:
+
+**62,000 daily steps**
+
+The application should identify the record and display the corresponding statistical anomaly warning.
+
+### Step 6: Test the Leaderboard
+
+- Open the Leaderboard page.
+- Click **+ Seed 20 Demo Competitors**.
+- Explore participant rankings and podium positions.
+- Test search, filtering, and sorting.
+- Open the anomaly audit modal.
+
+### Step 7: Reset Application Data
+
+Use the Reset option in the top navigation to clear locally stored application data and return to a clean state.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based frontend development |
+| Vite | Development server and build tooling |
+| Tailwind CSS v3 | Utility-first responsive styling |
+| Recharts | Interactive charts and analytics |
+| Framer Motion | Smooth animations and transitions |
+| Lucide React | Modern interface icons |
+| JavaScript | Application logic and functionality |
+| localStorage API | Persistent client-side data storage |
+| JSON | Challenge definitions and initial datasets |
+
+### Additional Implementation Details
+
+- Responsive component-based architecture.
+- Reusable SVG progress rings.
+- Dynamic profile customization.
+- Deterministic scoring calculations.
+- Rule-based anomaly detection.
+- Form validation and input limits.
+- Versioned localStorage management.
+- In-memory fallback for storage operations.
+- Animated notifications and interactive UI elements.
+
+---
+
+## 📁 Project Architecture
+
+```text
 wellness_challenges_leaderboard/
+│
 ├── index.html
 ├── package.json
 ├── vite.config.js
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── README.md
+│
 └── src/
+    │
     ├── main.jsx
     ├── index.css
     ├── App.jsx
+    │
     ├── hooks/
     │   └── useLocalStorage.js
+    │
     ├── data/
-    │   ├── challenges.json       # 10 challenge definitions
-    │   ├── activities.json       # Initial user activity records (clean empty array)
-    │   └── participants.json     # Initial participants (clean empty array)
+    │   ├── challenges.json
+    │   ├── activities.json
+    │   └── participants.json
+    │
     ├── utils/
-    │   ├── storage.js            # Versioned localStorage management
-    │   ├── scoring.js            # Deterministic scoring formula & tie-breakers
-    │   ├── anomalyDetection.js   # Heuristic rule-based anomaly detection engine
-    │   ├── validation.js         # Input validation & limits
-    │   ├── progress.js           # Challenge milestone math & 7-day stats
-    │   └── leaderboard.js        # Ranking & participant aggregation
+    │   ├── storage.js
+    │   ├── scoring.js
+    │   ├── anomalyDetection.js
+    │   ├── validation.js
+    │   ├── progress.js
+    │   └── leaderboard.js
+    │
     ├── pages/
-    │   ├── Dashboard.jsx         # KPI stats, 4 animated rings, Recharts weekly trend
-    │   ├── Challenges.jsx        # Searchable, filterable challenge catalogue
-    │   ├── MyProgress.jsx        # Activity log form (CRUD), validation & charts
-    │   ├── Leaderboard.jsx       # Podiums, standings & anomaly audit modal
-    │   └── NotFound.jsx          # Route fallback
+    │   ├── Dashboard.jsx
+    │   ├── Challenges.jsx
+    │   ├── MyProgress.jsx
+    │   ├── Leaderboard.jsx
+    │   └── NotFound.jsx
+    │
     └── components/
+        │
         ├── layout/
-        │   ├── Navbar.jsx        # Responsive navigation with profile trigger
-        │   └── PageHeader.jsx    # Consistent title, subtitle & action bar
+        │   ├── Navbar.jsx
+        │   └── PageHeader.jsx
+        │
         ├── profile/
-        │   └── ProfileModal.jsx  # Visitor profile creation, bio & target customization
+        │   └── ProfileModal.jsx
+        │
         ├── dashboard/
-        │   ├── StatCard.jsx      # Metric KPI cards
-        │   ├── ActivityChart.jsx # Interactive 7-day Recharts bar chart
-        │   └── ChallengePreview.jsx # Active challenge progress bars
+        │   ├── StatCard.jsx
+        │   ├── ActivityChart.jsx
+        │   └── ChallengePreview.jsx
+        │
         ├── challenges/
-        │   ├── ChallengeCard.jsx # Challenge item card with enrollment action
-        │   └── ChallengeFilters.jsx # Search, category, status & difficulty filters
+        │   ├── ChallengeCard.jsx
+        │   └── ChallengeFilters.jsx
+        │
         ├── progress/
-        │   ├── ProgressRing.jsx  # Reusable SVG animated progress ring
-        │   ├── ActivityForm.jsx  # Form with validation and real-time anomaly warning
-        │   └── ActivityHistory.jsx # Activity records table with edit/delete actions
+        │   ├── ProgressRing.jsx
+        │   ├── ActivityForm.jsx
+        │   └── ActivityHistory.jsx
+        │
         ├── leaderboard/
-        │   ├── LeaderboardTable.jsx # Top 3 podium, standings table & audit modal
-        │   └── LeaderboardFilters.jsx # Search, multi-column sorting & filter dropdowns
+        │   ├── LeaderboardTable.jsx
+        │   └── LeaderboardFilters.jsx
+        │
         └── common/
-            ├── Button.jsx        # Accessible button with variants
-            ├── Badge.jsx         # Status and category badges
-            ├── EmptyState.jsx    # Zero-state presentation cards
-            └── Toast.jsx         # Framer Motion animated notifications
-🏆 Scoring Formula Specification
+            ├── Button.jsx
+            ├── Badge.jsx
+            ├── EmptyState.jsx
+            └── Toast.jsx
+```
 
-Points are computed deterministically per unique calendar day to prevent duplicate entry gaming:
+### Core Utility Modules
 
-Total Score = ∑ d ∈ Days DailyScore ( d ) + ( Completed Challenges × 250 ) + ( Streak Days × 25 )
+| Module | Responsibility |
+|---|---|
+| storage.js | Versioned localStorage management |
+| scoring.js | Daily scoring formula and tie-breakers |
+| anomalyDetection.js | Rule-based anomaly detection |
+| validation.js | Input validation and limits |
+| progress.js | Challenge milestones and weekly statistics |
+| leaderboard.js | Participant aggregation and ranking |
 
-Daily Metric Rates & Caps
+---
 
-Steps: 1 pt per 100 steps (capped at 300 pts/day, equivalent to 30,000 steps).
-Active Cardio: 2 pts per minute (capped at 240 pts/day, equivalent to 120 minutes).
-Hydration: 10 pts per glass up to 8 glasses + 5 bonus pts for up to 10 glasses (capped at 90 pts/day).
-Sleep Rest: 10 pts per hour (capped at 90 pts/day, equivalent to 9 hours).
-Challenge Completion Bonus: 250 bonus points per completed challenge.
-Streak Bonus: 25 bonus points per day of active streak.
-Deterministic Tie-Breakers
+## 🚀 Installation & Setup
 
-Completed Challenges (descending)
-Total Active Minutes (descending)
-Total 7-Day Steps (descending)
-Alphabetical Name (ascending)
-🛡️ Anti-Cheat Anomaly Detection Engine
+### Prerequisites
 
-Implemented in src/utils/anomalyDetection.js, the rule-based engine flags statistically implausible records:
+Make sure you have the following installed:
 
-Heuristic Rule	Threshold	Flag Status	Reason
-Extreme Step Ceiling	> 55 , 000  steps in a day	Requires Review (High)	Exceeds physiological upper boundary.
-High Step Ceiling	> 45 , 000  steps in a day	Unusual Activity (Medium)	Far above standard endurance limit.
-Extreme Active Duration	> 800  mins ($> 13.3$h)	Requires Review (High)	Implausible daily exercise volume.
-Impossible Step Cadence	> 300  steps/min during short cardio ( > 12 k steps in  ≤ 45 m )	Requires Review (High)	Step cadence exceeds human sprint capacity.
-Time Conflict	Active Hours + Sleep Hours $> 24$h	Unusual Activity (Medium)	Day budget exceeds 24 hours.
-Overnight Spike	> 40 , 000  steps day-over-day jump	Unusual Activity (Low)	Sudden uncharacteristic spike.
-🧪 Self-Testing Guide
+- Node.js (LTS recommended)
+- npm
+- Git
 
-Set Up Your Profile: Click the Profile Badge in the top right of the navigation or click Edit Profile & Goals on the Dashboard hero. Enter your name, city, bio, and daily targets.
-Join Challenges: Go to Challenges, filter by category or difficulty, and click Join Challenge.
-Log Activities: Go to My Progress or click Log Activity in the header. Enter steps, active cardio, water, or sleep.
-Verify Dynamic Updates: The 4 circular progress rings, 7-day trend chart, enrolled challenge bars, and your leaderboard row update with your custom name and metrics.
-Test Real-Time Anomaly Warning: In the activity form, enter an extreme number like 62,000 steps to verify the statistical warning banner.
-Test Leaderboard: On the Leaderboard page, click "+ Seed 20 Demo Competitors" to test multi-participant rankings and podiums.
-Reset Anytime: Click Reset in the top navigation to clear local storage back to a clean slate.
-About
+### 1. Clone the Repository
 
-No description, website, or topics provided.
-Resources
-Readme
-Activity
-Stars
-0 stars
-Watchers
-0 watching
-Forks
-0 forks
-Report repository
-Releases
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-No releases published
-Contributors
-1
- (1)
+### 2. Navigate to the Project
 
-@viveksinghisyour-max
-viveksinghisyour-maxVivek Sikarwar
-Languages
+```bash
+cd wellness_challenges_leaderboard
+```
 
-JavaScript
-99.2%
-Other
-0.8%
-Footer
-© 2026 GitHub, Inc.
+### 3. Install Dependencies
+
+```bash
+npm install --legacy-peer-deps
+```
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+Typically:
+
+```text
+http://localhost:5173
+```
+
+### 5. Build for Production
+
+```bash
+npm run build
+```
+
+---
+
+## 🎨 UI & Design Philosophy
+
+The platform follows a modern health-tech visual identity.
+
+**Design Highlights:**
+
+- Emerald green and teal color palette.
+- Clean, minimal, and modern dashboard.
+- Fluid typography and balanced spacing.
+- Animated circular progress indicators.
+- Interactive data visualizations.
+- Smooth page transitions.
+- Responsive navigation.
+- Modern gradient avatars.
+- Accessible and reusable interface components.
+- Consistent empty states and feedback notifications.
+
+The primary design objective is to make wellness tracking intuitive, visually engaging, and motivating.
+
+---
+
+## 🔐 Data & Privacy
+
+- The application starts without preloaded participant or activity records.
+- Participant profiles and activity logs are stored locally.
+- localStorage provides persistence between browser sessions.
+- An in-memory fallback supports storage operations when persistent storage is unavailable.
+- The application is designed as a client-side wellness experience.
+
+**Important:** This project does not currently represent a production medical platform. Activity data is self-reported, anomaly detection is heuristic, and the leaderboard is intended for demonstration and gamification purposes.
+
+---
+
+## 🌱 Future Enhancement Possibilities
+
+Potential future improvements include:
+
+- Backend integration and cloud database support.
+- Secure user authentication.
+- Real-time community leaderboards.
+- Social challenges and participant interactions.
+- Wearable device integration.
+- Advanced analytics and personalized insights.
+- Improved anomaly detection using statistical or machine-learning models.
+- Admin dashboard for challenge management.
+- Achievement badges and reward systems.
+- Progressive Web App support.
+
+---
+
+## 🎯 Project Objectives
+
+This project demonstrates the practical implementation of:
+
+- Modern React application architecture.
+- Component-based frontend development.
+- State management and browser storage.
+- Interactive dashboards and data visualization.
+- Gamification and leaderboard algorithms.
+- Deterministic scoring systems.
+- Form validation and CRUD operations.
+- Rule-based anomaly detection.
+- Responsive UI development.
+- User personalization and dynamic interfaces.
+
+---
+
+## 👨‍💻 About the Project
+
+**Wellness Challenges & Leaderboard Experience** is a community-oriented wellness platform that combines fitness tracking, healthy habit formation, gamification, and transparent performance evaluation.
+
+It is designed to demonstrate how modern frontend technologies can be used to create an engaging, interactive, and data-driven wellness experience.
+
+---
+
+### ⭐ Support
+
+If you find this project interesting, consider giving the repository a star ⭐ on GitHub.
+
+**Build Consistency. Track Progress. Stay Healthy.** 🌿
