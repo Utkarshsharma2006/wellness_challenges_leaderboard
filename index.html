@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WellnessPulse Experience</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">〽</div>
+            <div>
+                <h2>WellnessPulse</h2>
+                <small>EXPERIENCE</small>
+            </div>
+        </div>
+
+        <nav>
+            <button onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('challenges')">Challenges</button>
+            <button onclick="showPage('progress')">My Progress</button>
+            <button onclick="showPage('leaderboard')">Leaderboard</button>
+        </nav>
+
+        <div class="nav-right">
+            <button class="reset">↻ Reset</button>
+            <button class="primary" onclick="showPage('progress')">
+                + Log Activity
+            </button>
+            <button class="profile">AR Alex Rivera</button>
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboard" class="page active">
+
+        <div class="container">
+
+            <div class="hero">
+                <p>🔥 0-Day Wellness Streak Active</p>
+                <h1>Good morning, Alex Rivera! 🌟</h1>
+                <p>Wellness enthusiast & marathon aspirant</p>
+
+                <button class="white-btn"
+                    onclick="showPage('progress')">
+                    + Log Today's Activity
+                </button>
+            </div>
+
+            <h2>Today's Progress & Rings</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Daily Steps</h3>
+                    <div class="circle">
+                        <span id="stepPercent">0%</span>
+                    </div>
+                    <p id="stepValue">0 / 10k steps</p>
+                </div>
+
+                <div class="card">
+                    <h3>Active Cardio</h3>
+                    <div class="circle">
+                        <span id="cardioPercent">0%</span>
+                    </div>
+                    <p id="cardioValue">0 / 45 mins</p>
+                </div>
+
+                <div class="card">
+                    <h3>Hydration</h3>
+                    <div class="circle">
+                        <span id="waterPercent">0%</span>
+                    </div>
+                    <p id="waterValue">0 / 8 glasses</p>
+                </div>
+
+                <div class="card">
+                    <h3>Rest & Sleep</h3>
+                    <div class="circle">
+                        <span id="sleepPercent">0%</span>
+                    </div>
+                    <p id="sleepValue">0 / 8 hrs</p>
+                </div>
+
+            </div>
+
+            <h2>Today's Statistics</h2>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Today's Steps</h3>
+                    <h1 id="totalSteps">0</h1>
+                    <p>Target: 10,000</p>
+                </div>
+
+                <div class="card">
+                    <h3>Active Cardio</h3>
+                    <h1 id="totalCardio">0</h1>
+                    <p>Target: 45 minutes</p>
+                </div>
+
+                <div class="card">
+                    <h3>Hydration</h3>
+                    <h1 id="totalWater">0</h1>
+                    <p>Target: 8 glasses</p>
+                </div>
+
+                <div class="card">
+                    <h3>Sleep</h3>
+                    <h1 id="totalSleep">0</h1>
+                    <p>Target: 8 hours</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CHALLENGES PAGE -->
+    <section id="challenges" class="page">
+
+        <div class="container">
+            <h1>Wellness Challenge Catalogue</h1>
+            <p>Explore habit-building challenges.</p>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Daily Step Challenge</h3>
+                    <p>Complete 8,000 steps every day.</p>
+                    <h3>Reward: +150 pts</h3>
+                    <button class="primary"
+                        onclick="joinChallenge(this)">
+                        Join Challenge
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h3>10,000 Steps a Day</h3>
+                    <p>Walk your way to 10k daily steps.</p>
+                    <h3>Reward: +250 pts</h3>
+                    <button class="primary"
+                        onclick="joinChallenge(this)">
+                        Join Challenge
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h3>Hydration Habit</h3>
+                    <p>Drink 8 glasses of water daily.</p>
+                    <h3>Reward: +100 pts</h3>
+                    <button class="primary"
+                        onclick="joinChallenge(this)">
+                        Join Challenge
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- MY PROGRESS PAGE -->
+    <section id="progress" class="page">
+
+        <div class="container">
+
+            <h1>Personal Activity & Progress Tracker</h1>
+            <p>Log your daily workouts, steps, hydration and sleep.</p>
+
+            <div class="card activity-form">
+
+                <h2>Log Daily Activity</h2>
+
+                <label>Activity Type</label>
+
+                <select id="activityType">
+                    <option value="steps">Steps</option>
+                    <option value="cardio">Active Cardio</option>
+                    <option value="water">Hydration</option>
+                    <option value="sleep">Sleep</option>
+                </select>
+
+                <label>Enter Value</label>
+
+                <input type="number" id="activityValue"
+                    placeholder="Enter your value" min="0">
+
+                <button class="primary" onclick="logActivity()">
+                    Save Activity
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEADERBOARD PAGE -->
+    <section id="leaderboard" class="page">
+
+        <div class="container">
+
+            <h1>Community Wellness Standings</h1>
+
+            <p>Transparent rankings calculated dynamically.</p>
+
+            <div class="card">
+
+                <h2>Leaderboard</h2>
+
+                <table>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Participant</th>
+                        <th>Steps</th>
+                        <th>Score</th>
+                    </tr>
+
+                    <tr>
+                        <td>🥇 #1</td>
+                        <td>Alex Rivera (You)</td>
+                        <td id="leaderSteps">0</td>
+                        <td id="leaderScore">0 pts</td>
+                    </tr>
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
